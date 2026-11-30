@@ -1,5 +1,5 @@
 # Juego: 
-# Integrantes: Escribe los nombres aquí
+# Integrantes: Tapia Hernandez Jesus Adrian, Maria Jose Sanchez Carrillo
 # Fecha: 29/11/2026
 
 import random
