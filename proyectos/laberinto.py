@@ -1,4 +1,4 @@
-# Juego: 
+# Juego: Laberinto - Proyecto integrador
 # Integrantes: Tapia Hernandez Jesus Adrian, Maria Jose Sanchez Carrillo
 # Fecha: 29/11/2026
 
@@ -6,21 +6,19 @@ import random
 
 
 def crear_laberinto():
-    """Crea y regresa la matriz que representa el laberinto."""
     laberinto = [
         [".", ".", "T", ".", "O"],
-        ["#", "#", ".", "#", "."],
-        ["O", ".", ".", "#", "."],
-        [".", "#", "T", ".", "."],
-        [".", ".", ".", ".", "E"]
+        ["#", ".", "#", "#", "."],
+        ["O", ".", ".", "#", "T"],
+        [".", "#", "T", ".", "#"],
+        [".", ".", ".", ".", ">"]
     ]
     return laberinto
 
 
 def mostrar_reglas():
-    """Muestra las reglas y los controles del juego."""
-    print("\n===== EL LABERINTO PERDIDO =====")
-    print("Tu objetivo es encontrar la salida de la mazmorra.")
+    print("\n===== Laberinto - Proyecto integrador =====")
+    print("Debes encontrar la salida.")
     print("\nControles:")
     print("W = Arriba")
     print("S = Abajo")
@@ -34,7 +32,7 @@ def mostrar_reglas():
     print(". = Camino")
     print("O = Objeto")
     print("T = Trampa")
-    print("E = Salida")
+    print("> = Salida")
 
     print("\nReglas:")
     print("- Comienzas con las vidas que elijas.")
@@ -45,7 +43,6 @@ def mostrar_reglas():
 
 
 def mostrar_laberinto(matriz, fila_jugador, columna_jugador):
-    """Muestra la matriz y la posición actual del jugador."""
     print("\n===== MAPA =====")
 
     for fila in range(len(matriz)):
@@ -60,7 +57,6 @@ def mostrar_laberinto(matriz, fila_jugador, columna_jugador):
 
 
 def pedir_vidas():
-    """Solicita un número de vidas y valida que esté entre 1 y 5."""
     while True:
         entrada = input("\n¿Cuántas vidas deseas tener? (1-5): ").strip()
 
@@ -81,7 +77,6 @@ def pedir_vidas():
 
 
 def mover_jugador(matriz, fila, columna, movimiento):
-    """Calcula la nueva posición y comprueba que el movimiento sea válido."""
 
     nueva_fila = fila
     nueva_columna = columna
@@ -113,21 +108,20 @@ def mover_jugador(matriz, fila, columna, movimiento):
 
 
 def procesar_casilla(matriz, fila, columna, vidas, puntos, inventario):
-    """Procesa los objetos o trampas que encuentra el jugador."""
 
     casilla = matriz[fila][columna]
 
     if casilla == "O":
-        print("\n¡Encontraste un objeto!")
+        print("\nEncontraste un objeto.")
         puntos += 10
         inventario.append("Objeto misterioso")
         matriz[fila][columna] = "."
 
     elif casilla == "T":
         mensaje = random.choice([
-            "¡Cuidado! Pisaste una trampa.",
-            "¡Una trampa se activó!",
-            "¡Has caído en una trampa!"
+            "Cuidado. Pisaste una trampa.",
+            "Una trampa se activó.",
+            "Has caído en una trampa."
         ])
 
         print("\n" + mensaje)
@@ -138,7 +132,6 @@ def procesar_casilla(matriz, fila, columna, vidas, puntos, inventario):
 
 
 def jugar(vidas):
-    """Organiza una partida completa del laberinto."""
 
     matriz = crear_laberinto()
 
@@ -205,7 +198,7 @@ def jugar(vidas):
         )
 
         # Comprobar si encontró la salida
-        if matriz[fila][columna] == "E":
+        if matriz[fila][columna] == ">":
             gano = True
             break
 
@@ -215,9 +208,9 @@ def jugar(vidas):
     print("\n===== FIN DE LA PARTIDA =====")
 
     if gano:
-        print("¡Felicidades! Encontraste la salida.")
+        print("Felicidades. Encontraste la salida.")
     elif vidas <= 0:
-        print("Te quedaste sin vidas. ¡Has perdido!")
+        print("Te quedaste sin vidas. Has perdido.")
     else:
         print("Has abandonado el laberinto.")
 
@@ -236,9 +229,8 @@ def jugar(vidas):
 
 
 def main():
-    """Función principal que permite iniciar o repetir el juego."""
 
-    print("¡Bienvenido a El Laberinto Perdido!")
+    print("Bienvenido al Laberinto.")
 
     while True:
 
@@ -251,11 +243,11 @@ def main():
         ).strip().lower()
 
         if respuesta == "no":
-            print("\nGracias por jugar. ¡Hasta pronto!")
+            print("\nGracias por jugar.")
             break
 
         elif respuesta == "si":
-            print("\n¡Comenzando una nueva partida!")
+            print("\nComenzando una nueva partida.")
 
         else:
             print("Respuesta no válida. El juego terminará.")
