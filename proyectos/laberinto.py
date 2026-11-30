@@ -1,4 +1,4 @@
-# Juego: El Laberinto Perdido
+# Juego: 
 # Integrantes: Escribe los nombres aquí
 # Fecha: 29/11/2026
 
